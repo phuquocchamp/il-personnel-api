@@ -1,0 +1,35 @@
+# docker-compose.dev.yml
+
+services:
+  mongo:
+    image: mongo:6.0
+    container_name: mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: adminuser
+      MONGO_INITDB_ROOT_PASSWORD: secret_password
+    volumes:
+      - mongo_data:/data/db
+
+  # backend:
+  #   build: .
+
+  #   container_name: backend
+  #   restart: always
+  #   ports:
+  #     - "8080:8080"
+  #   environment:
+  #     PORT: 8080
+  #     MONGO_URI: mongodb://adminuser:secret_password@mongo:27017/users-management?authSource=admin
+  #     AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+  #     AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+  #     AWS_REGION: ${AWS_REGION}
+  #     AWS_BUCKET_NAME: ${AWS_BUCKET_NAME}
+  #   depends_on:
+  #     - mongo
+
+
+volumes:
+  mongo_data:
